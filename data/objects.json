@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "note": "Datengetriebene Objektdefinitionen. Koordinaten der Kollision sind Pixel relativ zum Knotenursprung (Fussmitte).",
+  "objects": {
+    "farmhouse": {
+      "texture": "res://assets/objects/farmhouse.png",
+      "size": [80, 80],
+      "solid": true,
+      "collision": { "x": -33, "y": -32, "w": 66, "h": 34 },
+      "interact": "Dein Zuhause. Die Tür ist noch verschlossen.",
+      "interact_radius": 22
+    },
+    "tree": {
+      "texture": "res://assets/objects/tree.png",
+      "size": [32, 48],
+      "solid": true,
+      "collision": { "x": -6, "y": -8, "w": 12, "h": 12 },
+      "interact": "",
+      "interact_radius": 0
+    },
+    "bush": {
+      "texture": "res://assets/objects/bush.png",
+      "size": [16, 16],
+      "solid": true,
+      "collision": { "x": -6, "y": -8, "w": 12, "h": 8 },
+      "interact": "Ein Busch voller Beeren.",
+      "interact_radius": 14
+    },
+    "fence_h": {
+      "texture": "res://assets/objects/fence.png",
+      "size": [16, 16],
+      "frame": 0,
+      "solid": true,
+      "collision": { "x": -8, "y": -12, "w": 16, "h": 11 },
+      "interact": "",
+      "interact_radius": 0
+    },
+    "fence_v": {
+      "texture": "res://assets/objects/fence.png",
+      "size": [16, 16],
+      "frame": 1,
+      "solid": true,
+      "collision": { "x": -8, "y": -12, "w": 16, "h": 11 },
+      "interact": "",
+      "interact_radius": 0
+    },
+    "fence_post": {
+      "texture": "res://assets/objects/fence.png",
+      "size": [16, 16],
+      "frame": 2,
+      "solid": true,
+      "collision": { "x": -8, "y": -12, "w": 16, "h": 11 },
+      "interact": "",
+      "interact_radius": 0
+    },
+    "fence_gate": {
+      "texture": "res://assets/objects/fence.png",
+      "size": [16, 16],
+      "frame": 3,
+      "solid": true,
+      "collision": { "x": -8, "y": -12, "w": 16, "h": 11 },
+      "interact": "Das Gatter ist geschlossen.",
+      "interact_radius": 16
+    },
+    "rock": {
+      "texture": "res://assets/objects/rock.png",
+      "size": [16, 16],
+      "solid": true,
+      "collision": { "x": -6, "y": -8, "w": 12, "h": 10 },
+      "interact": "Ein glatter Felsbrocken.",
+      "interact_radius": 14
+    },
+    "stump": {
+      "texture": "res://assets/objects/stump.png",
+      "size": [16, 16],
+      "solid": true,
+      "collision": { "x": -5, "y": -6, "w": 10, "h": 8 },
+      "interact": "Ein alter Baumstumpf.",
+      "interact_radius": 14
+    },
+    "sign": {
+      "texture": "res://assets/objects/sign.png",
+      "size": [16, 24],
+      "solid": true,
+      "collision": { "x": -3, "y": -6, "w": 6, "h": 6 },
+      "interact": "Willkommen auf deiner Farm!",
+      "interact_radius": 18
+    },
+    "chicken": {
+      "texture": "res://assets/objects/chicken.png",
+      "size": [16, 16],
+      "frames": 3,
+      "fps": 2.5,
+      "solid": false,
+      "interact": "Gack! Gack!",
+      "interact_radius": 14
+    }
+  }
+}

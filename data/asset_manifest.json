@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "assets/terrain/terrain_atlas.png",
+      "width": 256,
+      "height": 128,
+      "kind": "tileset",
+      "tile_size": 16,
+      "columns": 16,
+      "rows": 8,
+      "note": "Grasvarianten (Reihe 0), Autotile-Blöcke (Reihe 1-4), Innen-Ecken (Reihe 5), Deko (Reihe 6)"
+    },
+    {
+      "path": "assets/objects/tree.png",
+      "width": 32,
+      "height": 48,
+      "kind": "sprite"
+    },
+    {
+      "path": "assets/objects/bush.png",
+      "width": 16,
+      "height": 16,
+      "kind": "sprite"
+    },
+    {
+      "path": "assets/objects/fence.png",
+      "width": 64,
+      "height": 16,
+      "kind": "spritesheet",
+      "tile_size": 16,
+      "columns": 4,
+      "rows": 1,
+      "note": "0=horizontal, 1=vertikal, 2=Pfosten, 3=Gatter"
+    },
+    {
+      "path": "assets/objects/farmhouse.png",
+      "width": 80,
+      "height": 80,
+      "kind": "sprite"
+    },
+    {
+      "path": "assets/objects/rock.png",
+      "width": 16,
+      "height": 16,
+      "kind": "sprite"
+    },
+    {
+      "path": "assets/objects/stump.png",
+      "width": 16,
+      "height": 16,
+      "kind": "sprite"
+    },
+    {
+      "path": "assets/objects/sign.png",
+      "width": 16,
+      "height": 24,
+      "kind": "sprite"
+    },
+    {
+      "path": "assets/objects/chicken.png",
+      "width": 48,
+      "height": 16,
+      "kind": "spritesheet",
+      "columns": 3,
+      "rows": 1,
+      "note": "3 Frames: stehen, picken, nicken"
+    },
+    {
+      "path": "assets/fx/shadow.png",
+      "width": 16,
+      "height": 8,
+      "kind": "fx"
+    },
+    {
+      "path": "assets/characters/player.png",
+      "width": 48,
+      "height": 96,
+      "kind": "spritesheet",
+      "columns": 3,
+      "rows": 4,
+      "note": "Reihen: unten, oben, links, rechts; Spalten: idle, Schritt A, Schritt B"
+    },
+    {
+      "path": "assets/ui/joystick_base.png",
+      "width": 48,
+      "height": 48,
+      "kind": "ui"
+    },
+    {
+      "path": "assets/ui/joystick_knob.png",
+      "width": 24,
+      "height": 24,
+      "kind": "ui"
+    },
+    {
+      "path": "assets/ui/button_interact.png",
+      "width": 40,
+      "height": 40,
+      "kind": "ui"
+    }
+  ]
+}

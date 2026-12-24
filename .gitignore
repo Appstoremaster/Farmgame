@@ -1,0 +1,15 @@
+# Godot
+.godot/
+*.import.bak
+export_credentials.cfg
+
+# Bau-Ausgaben (werden aus dem Quellprojekt exportiert)
+build/
+
+# Werkzeuge / System
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Freebuff Desktop Metadaten
+.freebuff/

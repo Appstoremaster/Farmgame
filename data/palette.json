@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "name": "Farmgame Master Palette",
+    "version": 1,
+    "rule": "Jedes Pixel in jedem Asset muss eine dieser Farben oder transparent sein."
+  },
+  "ramps": {
+    "grass": ["grass_deep", "grass_dark", "grass_base", "grass_light", "grass_hi", "grass_pale"],
+    "foliage": ["leaf_deep", "leaf_dark", "leaf_base", "leaf_mid", "leaf_light", "leaf_hi"],
+    "earth": ["earth_deep", "earth_dark", "earth_base", "earth_mid", "earth_light", "earth_pale"],
+    "soil": ["soil_deep", "soil_dark", "soil_base", "soil_mid", "soil_light"],
+    "wood": ["wood_deep", "wood_dark", "wood_base", "wood_mid", "wood_light"],
+    "wood_weathered": ["wood_grey_d", "wood_grey", "wood_grey_l", "wood_grey_hl"],
+    "stone": ["stone_deep", "stone_dark", "stone_base", "stone_mid", "stone_light", "stone_hi"],
+    "water": ["water_deep", "water_dark", "water_base", "water_mid", "water_light", "water_foam"],
+    "roof": ["roof_deep", "roof_dark", "roof_base", "roof_mid", "roof_light"],
+    "plaster": ["plaster_sh", "plaster_mid", "plaster_base", "plaster_hi"],
+    "red": ["red_deep", "red_base", "red_light"],
+    "yellow": ["yellow_deep", "yellow_base", "yellow_light"],
+    "pink": ["pink_deep", "pink_base", "pink_light"],
+    "purple": ["purple_deep", "purple_base"],
+    "blue": ["blue_deep", "blue_base", "blue_light"],
+    "orange": ["orange_deep", "orange_base", "orange_light"],
+    "skin": ["skin_dark", "skin_base", "skin_light"],
+    "hair": ["hair_dark", "hair_base", "hair_light"]
+  },
+  "colors": {
+    "ink": "#171326",
+    "ink_soft": "#2a2438",
+    "shadow": "#1d2f3f",
+    "white_warm": "#f7f1e3",
+
+    "grass_deep": "#1f4d2e",
+    "grass_dark": "#2f6b3a",
+    "grass_base": "#47923f",
+    "grass_light": "#67b44e",
+    "grass_hi": "#93d162",
+    "grass_pale": "#c2e884",
+
+    "leaf_deep": "#163a2d",
+    "leaf_dark": "#1f5534",
+    "leaf_base": "#2d723d",
+    "leaf_mid": "#438c45",
+    "leaf_light": "#63ad52",
+    "leaf_hi": "#8fd06b",
+
+    "earth_deep": "#3a2419",
+    "earth_dark": "#55361f",
+    "earth_base": "#74492a",
+    "earth_mid": "#97643a",
+    "earth_light": "#bd8b55",
+    "earth_pale": "#dcb37c",
+
+    "soil_deep": "#2a1a12",
+    "soil_dark": "#3f2819",
+    "soil_base": "#5a3a24",
+    "soil_mid": "#79502f",
+    "soil_light": "#9a6b41",
+
+    "wood_deep": "#3b2a1e",
+    "wood_dark": "#5a3f28",
+    "wood_base": "#7d5a37",
+    "wood_mid": "#a4784c",
+    "wood_light": "#c99b68",
+    "wood_grey_d": "#4a463c",
+    "wood_grey": "#6e6857",
+    "wood_grey_l": "#948c73",
+    "wood_grey_hl": "#b8af92",
+
+    "stone_deep": "#2f333f",
+    "stone_dark": "#474d5c",
+    "stone_base": "#656d7e",
+    "stone_mid": "#8c95a4",
+    "stone_light": "#b6bfca",
+    "stone_hi": "#dbe2e8",
+
+    "water_deep": "#1c4468",
+    "water_dark": "#28638f",
+    "water_base": "#3b88b4",
+    "water_mid": "#62b0cf",
+    "water_light": "#9fdce6",
+    "water_foam": "#d6f5f2",
+
+    "roof_deep": "#5e2620",
+    "roof_dark": "#8a3a2a",
+    "roof_base": "#b95133",
+    "roof_mid": "#d97845",
+    "roof_light": "#ef9f66",
+
+    "plaster_sh": "#a68c68",
+    "plaster_mid": "#ccb48c",
+    "plaster_base": "#e8d6b0",
+    "plaster_hi": "#f7ead0",
+
+    "red_deep": "#8f3535",
+    "red_base": "#d6504a",
+    "red_light": "#ef8070",
+
+    "yellow_deep": "#b07f2e",
+    "yellow_base": "#f2c14e",
+    "yellow_light": "#ffe08a",
+
+    "pink_deep": "#b85a86",
+    "pink_base": "#e98bb0",
+    "pink_light": "#f7bcd4",
+
+    "purple_deep": "#5a4690",
+    "purple_base": "#8a6cc9",
+
+    "blue_deep": "#2f4f96",
+    "blue_base": "#4f7fd0",
+    "blue_light": "#86b0ea",
+
+    "orange_deep": "#a8532a",
+    "orange_base": "#e07b39",
+    "orange_light": "#f5a860",
+
+    "skin_dark": "#8a5a3c",
+    "skin_base": "#c08a5e",
+    "skin_light": "#e8b98a",
+
+    "hair_dark": "#3a2a2c",
+    "hair_base": "#5e4338",
+    "hair_light": "#8c6a4a"
+  }
+}
