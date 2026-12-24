@@ -5,6 +5,12 @@ Dieses Repository enthält **Etappe 1**: Recherche, verbindliche Bildsprache, Ma
 
 ![Farm-Szene](docs/reference/farm-scene.png)
 
+## Browser-Demo online
+
+**Direkt spielbar:** https://appstoremaster.github.io/Farmgame/
+
+Der Branch `gh-pages` enthält denselben Web-Export (`build/web`), der aus `main` erzeugt wird. Es gibt keine eigene Webversion.
+
 ## Schnellstart
 
 ```bash

@@ -118,6 +118,10 @@ GODOT=/c/Users/peter/godot-tools/editor/Godot_v4.8-stable_win64_console.exe
 
 # Browser-Vorschau (lokal)
 bun run tools/serve_web.ts      # http://127.0.0.1:8787/
+
+# Öffentliche Vorschau aktualisieren (GitHub Pages, Branch gh-pages = Inhalt von build/web)
+# build/web in einen gh-pages-Branch kopieren, .nojekyll anlegen, pushen.
+# Live-URL: https://appstoremaster.github.io/Farmgame/
 ```
 
 Export-Templates (Godot 4.8): `web_nothreads_release.zip`, `web_nothreads_debug.zip`, `android_release.apk`, `android_debug.apk`, `version.txt` unter `%APPDATA%/Godot/export_templates/4.8.stable/`.
