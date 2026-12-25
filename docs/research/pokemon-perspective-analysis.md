@@ -54,8 +54,9 @@
 | --- | --- |
 | 240 × 160, 15 × 10 Kacheln | **480 × 270** (30 × 17 Kacheln): doppelte Auflösung pro Achse für mehr Übersicht und schärfere Figuren; gleiche 16-px-Kacheln |
 | 16 × 16-Metatiles | 16 × 16-Kacheln mit demselben Autotile-Gedanken; zusätzlich Innen-Ecken als Overlay |
-| Figur 16 × 32 | **16 × 24** (Chibi mit Hut, 1,5 Kacheln hoch) |
-| 3 Frames pro Richtung (Stehen + 2 Schritte) | **3 Frames pro Richtung**, Zyklus Idle → A → Idle → B, 8 fps |
+| Figur 16 × 32 | **16 × 24** als NPC-Stilvorlage (Chibi mit Hut, 1,5 Kacheln hoch); **keine steuerbare Spielfigur** – die Farm wird über die Kamera verwaltet (Ergänzung 1b) |
+| 3 Frames pro Richtung (Stehen + 2 Schritte) | **3 Frames pro Richtung**, Zyklus Idle → A → Idle → B, 8 fps (Vorlage für spätere NPCs) |
+| Feste Kamera ohne Zoom, folgt der Figur | **Freie Kamera** mit Ziehen und drei pixelgenauen Zoomstufen 0.5×/1.0×/2.0×, abhängig vom Zoom begrenzt (Ergänzung 1b); Perspektive bleibt 3/4-Top-down |
 | Zwei BG-Ebenen für Baumkronen | **Y-Sortierung nach Fußposition** (allgemeiner für frei platzierte Objekte; gleiche Verdeckungswirkung) |
 | Kein Kontaktschatten | **Harter Kontaktschatten** (`shadow`, 16 × 8) – passt zu Littlewood und macht die Fußposition auf der großen Wiese lesbar |
 | Gebäude: 3 × 4-Baukasten, Dach ≥ 50 % | Eigene Häuser nach demselben Verhältnis: 5 × 5 Kacheln, Dach 38 px über 24 px Wand, Vorderwand ohne Seitenwand |

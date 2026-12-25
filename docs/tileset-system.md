@@ -47,7 +47,7 @@ Für jede Kachel eines Overlay-Terrains wird eine 4-Bit-Maske berechnet:
 - **Außen-Ecke:** Sind zwei benachbarte Seiten offen, wird die Ecke mit Radius 5 px gerundet (im Rand enthalten).
 - **Innen-Ecke:** Hat eine Kachel im Norden und Osten verbundene Nachbarn, aber der Nordost-Diagonalnachbar gehört nicht zur Fläche, wird die Overlay-Kachel `Block.ursprung + (0, 5)` in den Overlay-Layer gelegt. Analog SO (1), SW (2), NW (3). Overlay-Kacheln sind transparent und werden über der Bodenkachel gezeichnet.
 - **Wasser:** Statt Grasrand ein 2 px breites Erd-Ufer (`earth_mid`/`earth_light`), dunkle Kante `water_deep` zum Wasser und helle Schaumkante (`water_mid`) an Nord- und West-Ufern.
-- Alle Wasser-Kacheln des Blocks haben in Godot eine volle Kachel-Kollision (Spieler kann nicht hinein).
+- Alle Wasser-Kacheln des Blocks haben in Godot eine volle Kachel-Kollision (spätere Figuren/NPCs können nicht hinein; die Kamera darf überall hin).
 
 ### Grasvarianten
 Grasvarianten werden deterministisch aus der Kachelposition gewählt (`Autotiler.grass_variant(x, y)`): 72 % schlicht (zwei Varianten), 20 % mit Halmbüschel, 4 % Klee, 4 % Kiesel. Blüten kommen **nicht** zufällig ins Gras, sondern über die Deko-Liste der Karte – so bleiben Blumenbeete kontrolliert.
@@ -58,7 +58,8 @@ Grasvarianten werden deterministisch aus der Kachelposition gewählt (`Autotiler
 | --- | --- | --- |
 | 1 | `Ground` (`TileMapLayer`, Kollision an) | Grasvarianten + Autotile-Kacheln (Erde, Weg, Acker, Wasser) |
 | 2 | `Overlay` (`TileMapLayer`, Kollision aus) | Innen-Ecken (Reihe 5) + Deko-Kacheln (Reihe 6) |
-| 3 | `Objects` (`Node2D`, `y_sort_enabled`) | Alle Objekte + Spielfigur (Fußmitte als Ursprung) |
+| 3 | `Objects` (`Node2D`, `y_sort_enabled`) | Alle Objekte (Fußmitte als Ursprung) und spätere NPCs – keine Spielfigur |
+| 4 | `Selection` (`SelectionMarker`) | Auswahl-Ecken um das angetippte Objekt (`z_index = 60`) |
 
 ## 4. Kartenformat (`data/maps/farm.json`)
 
@@ -67,7 +68,7 @@ Grasvarianten werden deterministisch aus der Kachelposition gewählt (`Autotiler
   "id": "farm",
   "name": "Deine Farm",
   "width": 80, "height": 60, "tile_size": 16,
-  "spawn": { "x": 264, "y": 286 },          // Pixel, Fußposition der Spielfigur
+  "spawn": { "x": 264, "y": 286 },          // Altfeld aus Etappe 1 (nicht mehr verwendet; Start der Kamera: CameraRig.HOME_CENTER)
   "ground": ["gggg...", "..."],               // height Zeilen à width Zeichen
   "objects": [{ "type": "farmhouse", "x": 14, "y": 13, "flip": false }],
   "deco": [{ "x": 9, "y": 19, "tile": 0 }]    // Deko-Index in Reihe 6

@@ -13,6 +13,7 @@ import {
   drawSign,
   drawChickenSheet,
   drawShadowSprite,
+  drawSelectCorners,
   drawJoystickBase,
   drawJoystickKnob,
   drawInteractButton,
@@ -63,14 +64,17 @@ const chicken = emit("assets/objects/chicken.png", drawChickenSheet(), "spritesh
   note: "3 Frames: stehen, picken, nicken",
 });
 const shadow = emit("assets/fx/shadow.png", drawShadowSprite(), "fx");
+const selectCorners = emit("assets/fx/select_corner.png", drawSelectCorners(), "fx", {
+  columns: 4,
+  rows: 1,
+  note: "Auswahl-Ecken 8x8: oben-links, oben-rechts, unten-links, unten-rechts",
+});
+// Keine steuerbare Spielfigur im Spiel: Das Figuren-Sheet ist die Stilvorlage für spätere NPCs.
 const player = emit("assets/characters/player.png", drawPlayerSheet(), "spritesheet", {
   columns: 3,
   rows: 4,
-  note: "Reihen: unten, oben, links, rechts; Spalten: idle, Schritt A, Schritt B",
+  note: "NPC-Stilvorlage (nicht vom Spieler gesteuert): Reihen unten, oben, links, rechts; Spalten idle, Schritt A, Schritt B",
 });
-emit("assets/ui/joystick_base.png", drawJoystickBase(), "ui");
-emit("assets/ui/joystick_knob.png", drawJoystickKnob(), "ui");
-emit("assets/ui/button_interact.png", drawInteractButton(), "ui");
 
 // ---------------- Übersichtsgrafik (3x pixelgenau skaliert) ----------------
 function buildOverview(): Canvas {
@@ -122,6 +126,7 @@ function buildOverview(): Canvas {
   base.blit(sign, 0, 0, 16, 24, 106, 140);
   base.blit(chicken, 0, 0, 48, 16, 128, 140);
   base.blit(shadow, 0, 0, 16, 8, 128, 160);
+  base.blit(selectCorners, 0, 0, 32, 8, 70, 170);
   base.blit(player, 0, 0, 48, 96, 184, 122);
   // Deko-Kacheln
   base.blit(terrain, 0, 6 * 16, 128, 16, 8, 176);

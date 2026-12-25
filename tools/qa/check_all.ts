@@ -263,7 +263,8 @@ if (atlas) {
       const sheetOk = frameCount > 0 ? img.width === def.size[0] * frameCount && img.height === def.size[1] : singleFrameOk;
       check(sheetOk, `Objektgröße passt zu Textur: ${type} (${img.width}x${img.height} vs. ${def.size[0]}x${def.size[1]})`);
     }
-    if (def.solid) check(def.interact_radius >= 0, `Interaktionsradius gesetzt: ${type}`);
+    check(typeof (def as any).label === "string" && (def as any).label.length > 0, `Anzeigename gesetzt: ${type}`);
+    check(typeof (def as any).selectable === "boolean", `Auswaehlbarkeit gesetzt: ${type}`);
   }
   // Startpunkt begehbar
   const sx = Math.floor(MAP.spawn.x / 16);
@@ -306,7 +307,8 @@ if (atlas) {
     if (rel.startsWith("data/")) continue;
     check(existsSync(rel), `Referenzierte Ressource existiert: ${ref}`);
   }
-  check(refs.some((r) => r.includes("assets/characters/player.png")), "Spieler-Textur wird referenziert");
+  check(refs.some((r) => r.includes("assets/fx/select_corner.png")), "Auswahl-Ecken werden referenziert");
+  check(refs.some((r) => r.includes("resources/tilesets/farm_tileset.tres")), "Tileset wird referenziert");
 }
 
 // ---------- 6. Browser-Kompatibilität ----------
@@ -342,17 +344,51 @@ if (atlas) {
   check(/package\/unique_name="com\.appstoremaster\.farmgame"/.test(presets), "Android: eindeutiger Paketname");
   check(/architectures\/arm64-v8a=true/.test(presets), "Android: 64-Bit-ARM aktiviert");
   check(project.includes('window/stretch/scale_mode="integer"'), "Android: ganzzahlige Skalierung gegen Unschärfe");
-  const hud = readFileSync("scripts/ui/hud.gd", "utf8");
-  check(hud.includes("InputEventScreenTouch") && hud.includes("InputEventScreenDrag"), "Touch-Steuerung (Joystick) implementiert");
-  check(hud.includes("is_touchscreen_available") || hud.includes('has_feature("mobile")'), "Touch-Steuerung erscheint automatisch auf Mobilgeräten");
+}
+
+// ---------- 7b. Kamera, Gesten und Auswahl (Hay-Day-Prinzip, keine Spielfigur) ----------
+{
+  const camera = readFileSync("scripts/core/camera_rig.gd", "utf8");
+  const camMath = readFileSync("scripts/core/camera_math.gd", "utf8");
   const controls = readFileSync("scripts/autoload/controls.gd", "utf8");
-  check(controls.includes("is_key_pressed") && controls.includes("joy_vector"), "Gemeinsame Steuerungslogik für Tastatur und Touch");
+  const mainGd = readFileSync("scripts/main.gd", "utf8");
+  const worldGd = readFileSync("scripts/world/farm_world.gd", "utf8");
+  const hudGd = readFileSync("scripts/ui/hud.gd", "utf8");
+  const scene = readFileSync("scenes/main.tscn", "utf8");
+
+  check(/ZOOM_STEPS: Array\[float\] = \[0\.5, 1\.0, 2\.0\]/.test(camMath), "Zoomstufen 0.5 / 1.0 / 2.0 sind pixelgenau festgelegt");
+  check(camMath.includes("clamp_center") && camMath.includes("snap_center") && camMath.includes("screen_to_world"), "Kamera-Mathematik: Grenzen, Pixelraster, Bildschirm->Welt");
+  check(camera.includes("CameraMath.clamp_and_snap") && camera.includes("CameraMath.ZOOM_STEPS"), "Kamera nutzt Zoomstufen und dynamische Grenzen");
+  check(camera.includes("begin_pinch") && camera.includes("pinch_update") && camera.includes("zoom_step"), "Kamera: Pinch, Zoomtasten und Mausrad");
+  check(camera.includes("_anchor_world") && camera.includes("_anchor_screen"), "Zoom hält den Punkt unter den Fingern fest");
+  check(camera.includes("INERTIA_DAMPING") && camera.includes("apply_pan"), "Ziehen mit sanfter Trägheit");
+  check(!camera.includes("player") && !mainGd.includes("player"), "Kamera ist unabhängig von einer Spielfigur");
+  check(controls.includes("InputEventScreenTouch") && controls.includes("InputEventScreenDrag"), "Touch-Gesten (Ziehen, Pinch) implementiert");
+  check(controls.includes("InputEventMouseButton") && controls.includes("InputEventMouseMotion"), "Maus-Steuerung implementiert (Browser/Desktop)");
+  check(controls.includes("MOUSE_BUTTON_WHEEL_UP") && controls.includes("MOUSE_BUTTON_WHEEL_DOWN"), "Mausrad-Zoom implementiert");
+  check(controls.includes("tap_gesture") && controls.includes("TAP_SLOP") && controls.includes("TAP_MAX_TIME"), "Tippen (Auswahl) ist von Ziehen (Kamera) getrennt");
+  check(controls.includes("signal pan_gesture") && controls.includes("signal pinch_gesture") && controls.includes("signal zoom_requested"), "Steuerung sendet getrennte Absichten an die Kamera");
+  check(mainGd.includes("camera.world_at_screen") && mainGd.includes("world.pick_prop"), "Tippen wählt Objekte über Bildschirm->Welt um");
+  check(worldGd.includes("pick_prop") && worldGd.includes("contains_point"), "Objekttreffer prüfen sichtbare Pixel");
+  check(!worldGd.includes("Player.new") && !mainGd.includes("Player.new") && !existsSync("scripts/player/player.gd"), "Keine steuerbare Spielfigur im Spiel");
+  check(!existsSync("assets/ui/joystick_base.png") && !hudGd.includes("joy_vector"), "Kein virtuelles Steuerkreuz mehr vorhanden");
+  check(hudGd.includes("get_display_safe_area"), "Safe Areas (Notch/Statusleiste) berücksichtigt");
+  check(hudGd.includes("zoom_button") && hudGd.includes("ZoomInButton") && hudGd.includes("ZoomOutButton"), "Zoomknöpfe im HUD (auch ohne Pinch bedienbar)");
+  check(scene.includes("scripts/core/camera_rig.gd"), "Hauptszene nutzt die eigenständige CameraRig");
+  check(existsSync("scripts/world/selection_marker.gd") && existsSync("assets/fx/select_corner.png"), "Auswahlrahmen (Ecken) vorhanden");
+  const objData = JSON.parse(readFileSync("data/objects.json", "utf8"));
+  for (const [type, def] of Object.entries<any>(objData.objects)) {
+    check(typeof def.label === "string" && def.label.length > 0, `Objekt hat Anzeigenamen: ${type}`);
+    check(typeof def.selectable === "boolean", `Objekt hat selectable-Feld: ${type}`);
+  }
+  check(objData.objects.farmhouse.label === "Bauernhaus" && objData.objects.chicken.label === "Huhn", "Anzeigenamen Bauernhaus und Huhn gesetzt");
 }
 
 // ---------- 8. Dokumentation ----------
 {
   const docs = [
     "docs/visual-style-bible.md",
+    "docs/camera-and-controls.md",
     "docs/perspective-and-camera.md",
     "docs/pixel-art-rules.md",
     "docs/master-palette.md",

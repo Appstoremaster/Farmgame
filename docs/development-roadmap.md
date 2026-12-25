@@ -1,9 +1,9 @@
 # Entwicklungs-Roadmap
 
-**Status:** verbindlich · Version 1.0
+**Status:** verbindlich · Version 1.1 (Spielprinzip ohne Spielfigur, freie Kamera, Gestensteuerung)
 **Grundregel:** Etappenweise arbeiten. **Keine vollständige Spielentwicklung vor der Freigabe des Fundaments.** Keine Stadt, keine weiteren Gebiete, keine Dungeons, keine großen Content-Mengen in Etappe 1.
 
-## Etappe 1 – Fundament und visuelle Abnahme (abgeschlossen, wartet auf Freigabe)
+## Etappe 1 – Fundament und visuelle Abnahme (abgeschlossen)
 
 | Schritt | Ergebnis |
 | --- | --- |
@@ -12,12 +12,25 @@
 | 3. Perspektive und Raster | 480 × 270, 16-px-Kacheln, 3/4-Top-down, Y-Sort, `docs/perspective-and-camera.md` |
 | 4. Master-Palette | 80 Farben, 18 Rampen, `data/palette.json`, `docs/master-palette.md` |
 | 5. Textur- und Tileset-System | Autotile-Blöcke, Innen-/Außen-Ecken, Deko, `docs/tileset-system.md`, `tools/art/terrain.ts` |
-| 6. Referenz-Assets | Gras, Erde, Acker, Weg, Baum, Busch, Zaun, Haus, Figur (4 Richtungen), Huhn, Schatten, UI; `docs/reference/asset-overview.png` |
+| 6. Referenz-Assets | Gras, Erde, Acker, Weg, Baum, Busch, Zaun, Haus, NPC-Stilvorlage (`player.png`), Huhn, Schatten, Auswahl-Ecken; `docs/reference/asset-overview.png` |
 | 7. Farm-Szene | 80 × 60 Kacheln (1280 × 960 px): Haus, Hof, zwei Ackerflächen, Teich, zwei Weiden, Wege, Waldrand, freie Wiesen; `data/maps/farm.json` |
-| 8. Browser-Prototyp | Interaktiv geprüft: Laufen (Tastatur, Klick, Joystick), Kamera, Kollision, Y-Sort, Interaktion mit Toast, Speichern/Laden (IndexedDB); `build/web/` |
-| 9. Qualitätssicherung | `tools/qa/check_all.ts` (2284 Prüfungen), `tools/godot/test_core.gd` (497 Prüfungen), Smoke-Lauf, Browser-Test |
+| 8. Browser-Prototyp | Interaktiv geprüft; `build/web/`, online unter https://appstoremaster.github.io/Farmgame/ |
+| 9. Qualitätssicherung | `tools/qa/check_all.ts`, `tools/godot/test_core.gd`, Smoke-Lauf, Browser-Test |
 
-**Freigabe durch den Nutzer:** Ansehen der Referenz-Assets (`asset-overview.png`), der Browser-Demo und der Screenshots. Erst danach Etappe 2.
+## Etappe 1b – Kamera, Spielprinzip und Steuerung (abgeschlossen, verbindliche Ergänzung)
+
+| Schritt | Ergebnis |
+| --- | --- |
+| 1. Spielprinzip | **Keine steuerbare Spielfigur.** Die Farm wird direkt über die Kamera verwaltet (Hay-Day-Prinzip). `scripts/player/player.gd` entfernt, `assets/characters/player.png` bleibt als NPC-Stilvorlage |
+| 2. Kameralösung | `CameraRig` (`Camera2D`) + `CameraMath`: freies Ziehen mit Trägheit, Pinch/Mausrad/Zoomtasten, drei pixelgenaue Zoomstufen 0.5× / 1.0× / 2.0×, Ankerpunkt bleibt stehen, dynamische Kartengrenzen je Zoom, Rastung auf logische Pixel |
+| 3. Steuerung | `Controls` als Gestenerkenner: 1 Finger/Maustaste ziehen, 2 Finger Pinch, Mausrad, Klick/Tippen (getrennt von Ziehen über `TAP_SLOP`), WASD/Pfeile, +/−, R, F2; HUD-Zoomknöpfe |
+| 4. Auswahl | Pixeltreffer (`Prop.contains_point`), vorderstes Objekt gewinnt, Auswahl-Ecken (`select_corner.png`), Info-Toast mit Name und Text aus `objects.json` (`label`, `selectable`), Tippen auf leere Fläche hebt auf |
+| 5. HUD und Safe Areas | Joystick und Aktionstaste entfernt; neue Anordnung nur in den Ecken; `_apply_safe_area()` für Notch/Statusleiste; Hinweis blendet nach 16 s aus |
+| 6. Speichern | Schema Version 2: `{ map, camera{x,y,zoom_index} }`; Autosave bei Zoom-/Kamerabewegung; Migration v1 → v2 (Spielfigur entfällt) |
+| 7. Dokumente | Neu: `docs/camera-and-controls.md`; aktualisiert: `perspective-and-camera`, `visual-style-bible`, `pixel-art-rules`, `asset-standards`, `technical-architecture`, `tileset-system`, Recherche-Entscheidungen, `README` |
+| 8. Prüfungen | Headless-Kern-Tests (Autotiler, Kamera-Mathematik, Kamera-Steuerung, Speichern inkl. Migration), QA, Smoke-Lauf, Browser-Tests (Auswahl, Ziehen, Trägheit, Mausrad-Zoom mit Ankerpunkt, Pinch, Zoomstufen, Grenzen, Autosave, Wiederherstellen) |
+
+**Freigabe durch den Nutzer:** Ansehen der Referenz-Assets (`asset-overview.png`), der Browser-Demo und der Screenshots (`farm-scene.png`, `farm-overview.png`, `farm-detail.png`). Erst danach Etappe 2.
 
 ## Platzreserven auf der Farm (80 × 60 Kacheln)
 
@@ -33,43 +46,45 @@
 | Offene Wiese Ost | 42–76 × 5–15 und 42–55 × 21–35 | groß | weitere Felder, Gebäude, Wege |
 | Zufahrt Süd | 38–41 × 21–59 | 4 × 39 | Verbindung zum späteren Dorf (nicht Teil von Etappe 1) |
 
-Die Karte ist bewusst großzügig: Alle geplanten Farminhalte haben Platz, ohne dass die Karte später vergrößert werden muss. Der Waldrand schließt die Karte sichtbar ab.
+Die Karte ist bewusst großzügig: Alle geplanten Farminhalte haben Platz, ohne dass die Karte später vergrößert werden muss. Der Waldrand schließt die Karte sichtbar ab. Sie ist mit 1280 × 960 px deutlich größer als der Überblick bei 0.5× (960 × 540 px), sodass Ziehen und Zoomen sinnvoll bleiben.
 
 ## Etappe 2 – Farmmechanik-Kern (nach Freigabe)
 
-- Werkzeuge und Bodenbearbeitung (Graben, Gießen, Ernten) auf `tilled`/neuen Boden-Zuständen (trocken/gegossen/gewachsen).
+- **Direktbedienung auf der Farm** nach [camera-and-controls.md](camera-and-controls.md): Feld antippen → Feldinfo/Auswahl; Auswahl + Werkzeugleiste (Graben, Gießen, Ernten) als kleiner HUD-Bereich am unteren Rand, der die Farm nicht verdeckt; Ziehen über ein Feld markiert eine Fläche, solange ein Werkzeug aktiv ist (sonst zieht der Finger immer die Kamera).
+- Werkzeuge und Bodenbearbeitung auf `tilled`/neuen Boden-Zuständen (trocken/gegossen/gewachsen).
 - Saatgut, Wachstumszeiten, Inventar (Daten in `data/items.json`, Regeln in `scripts/core/`, ohne Knoten testbar).
-- Tageszeit und Schlafen im Farmhaus; erstes Wirtschaftssystem.
-- Hühner füttern, Eier sammeln, einfaches Tierverhalten in Weide 1.
+- Tageszeit und Schlafen im Farmhaus (Haus antippen → Info/Aktion); erstes Wirtschaftssystem.
+- Hühnerantippen → Tierinfo; später Füttern, Eier sammeln, einfaches Tierverhalten in Weide 1.
 
-## Etappe 3 – Tiere, Ställe und Ausbau
+## Etappe 3 – Tiere, Ställe, Ausbau und NPCs
 
 - Weide 2 mit zweiter Tierart, Stall/Scheune als zweites Gebäude (gleiche Bauregeln wie Bauernhaus).
-- Zäune öffnen/schließen, Tiere laufen lassen.
-- Kochen/Handwerk, Deko-Gegenstände, Möbel (alle nach `docs/asset-standards.md`).
+- Zäune/Gatter öffnen und schließen (Gatter antippen), Tiere laufen lassen.
+- **NPCs** nach den Regeln in [camera-and-controls.md](camera-and-controls.md) Abschnitt 6: eigenständig umherlaufende Figuren (Stilvorlage `player.png`), eigene Zustandsmaschine, Fußmitte + Y-Sort + Schatten, nie steuerbar; sie besuchen Gebäude, Wege und Weiden.
+- Kochen/Handwerk, Deko-Gegenstände, Möbel (alle nach `docs/asset-standards.md`), Dekorationen per Auswahl verschieben.
 
 ## Etappe 4 – Android-Feinschliff und Veröffentlichung
 
-- Android-Gerätetests (Touch-Joystick, Safe Areas, Akku, Ladezeit), APK/AAB-Export mit Keystore.
+- Android-Gerätetests (echte Touch-Geräte: Ziehen, Pinch, Tippen, Safe Areas, Akku, Ladezeit), APK/AAB-Export mit Keystore.
 - Weitere UI-Sprache, Pixel-Schrift (Option), reduzierte Bewegung, Farbenblindheit-Prüfung.
-- Öffentliches Hosting des Browser-Builds (gleicher Build, keine eigene Webversion).
+- Öffentliches Hosting des Browser-Builds (gleicher Build, keine eigene Webversion) – bereits als Vorschau über GitHub Pages eingerichtet.
 
 ## Etappe 5 – Spätere Erweiterungen (nur auf Wunsch)
 
 - Höhenstufen (Littlewood-Stil) mit Kanten-Sprites – erfordert Erweiterung des Autotile-Systems.
-- Weitere Gebiete über die Zufahrt Süd (Dorf, Wald, Küste) mit eigenen Kartendateien, gleicher Bildsprache und ggf. Gebiets-Farbvarianten der Rampen.
+- Weitere Gebiete über die Zufahrt Süd (Dorf, Wald, Küste) mit eigenen Kartendateien, gleicher Bildsprache, **gestaltet für dieselbe Kamerasteuerung** (Abschnitt 10 in `camera-and-controls.md`) und ggf. Gebiets-Farbvarianten der Rampen.
 - Jahreszeiten und Wetter (Rampenvarianten, Partikel), Tag-/Nacht-Licht.
 
 ## Qualitätsregeln für jede Etappe
 
 1. Neue Assets nur nach [asset-standards.md](asset-standards.md) und [pixel-art-rules.md](pixel-art-rules.md).
 2. Vor jedem Commit: Assets/Karte neu erzeugen, QA, Kern-Tests, Web-Export, Browser-Sichtprüfung.
-3. Neue Systeme als reine Regelklassen plus Daten; Darstellung getrennt halten.
+3. Neue Systeme als reine Regelklassen plus Daten; Darstellung getrennt halten; **keine steuerbare Spielfigur einführen**.
 4. Kein Feature ohne Eintrag in den Dokumenten, wenn es die Bildsprache oder Architektur betrifft.
 5. Nach jeder Etappe: kurze Freigabe durch den Nutzer, bevor die nächste beginnt.
 
 ## Offene Punkte für die Freigabe
 
 - Pixel-Schrift für HUD/Toast (aktuell Godot-Standardschrift) – ja/nein?
-- Soll der öffentliche Browser-Link (Hosting) eingerichtet werden?
 - Android-APK-Export: liegen Android SDK/JDK auf dem Rechner oder soll das später eingerichtet werden?
+- Auswahl-Info: reicht der kurze Toast oben (Name + ein Satz), oder soll später ein kleines Info-Panel am Rand erscheinen?

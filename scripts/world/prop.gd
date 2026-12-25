@@ -1,11 +1,15 @@
 class_name Prop
 extends Node2D
-## Datengetriebenes Weltobjekt: Sprite + optionale Kollision + Interaktion + Animation.
+## Datengetriebenes Weltobjekt: Sprite + optionale Kollision + Auswahl + Animation.
 ## Der Knotenursprung liegt an der Fussmitte des Objekts (wichtig für die Tiefensortierung).
+## Auswahl: Ein Tipp zählt nur, wenn der getippte Punkt auf einem sichtbaren Pixel des Sprites liegt.
+
+static var _image_cache: Dictionary = {}
 
 var def: Dictionary = {}
 var interact_text: String = ""
-var interact_radius: float = 16.0
+var label: String = ""
+var selectable: bool = true
 var solid: bool = true
 var prop_type: String = ""
 
@@ -22,8 +26,9 @@ func setup(object_def: Dictionary) -> void:
 	def = object_def
 	prop_type = str(def.get("type", ""))
 	solid = bool(def.get("solid", true))
+	selectable = bool(def.get("selectable", true))
 	interact_text = str(def.get("interact", ""))
-	interact_radius = float(def.get("interact_radius", 16.0))
+	label = str(def.get("label", prop_type))
 
 	var tex: Texture2D = load(str(def["texture"]))
 	if tex == null:
@@ -63,6 +68,44 @@ func setup(object_def: Dictionary) -> void:
 func set_flipped(flip: bool) -> void:
 	if _sprite != null:
 		_sprite.flip_h = flip
+
+
+## Rechteck des Sprites in Weltkoordinaten (für Auswahlrahmen).
+func get_bounds_rect() -> Rect2:
+	return Rect2(global_position + Vector2(-_frame_size.x * 0.5, -_frame_size.y), _frame_size)
+
+
+## Trifft ein Tipp bei world_pos dieses Objekt? Prüft die sichtbaren Pixel (Alpha > 0).
+func contains_point(world_pos: Vector2) -> bool:
+	if not selectable or _sprite == null:
+		return false
+	var local: Vector2 = world_pos - global_position
+	var half_w: float = _frame_size.x * 0.5
+	if local.x < -half_w or local.x >= half_w or local.y < -_frame_size.y or local.y >= 0.0:
+		return false
+	var px: int = int(floor(local.x + half_w))
+	var py: int = int(floor(local.y + _frame_size.y))
+	if _sprite.flip_h:
+		px = int(_frame_size.x) - 1 - px
+	var img: Image = _frame_image()
+	if img == null:
+		return true
+	var fx: int = int(_sprite.region_rect.position.x) if _sprite.region_enabled else 0
+	var fy: int = int(_sprite.region_rect.position.y) if _sprite.region_enabled else 0
+	var tx: int = fx + px
+	var ty: int = fy + py
+	if tx < 0 or ty < 0 or tx >= img.get_width() or ty >= img.get_height():
+		return false
+	return img.get_pixel(tx, ty).a > 0.0
+
+
+func _frame_image() -> Image:
+	if _sprite == null or _sprite.texture == null:
+		return null
+	var key: String = str(def.get("texture", ""))
+	if not _image_cache.has(key):
+		_image_cache[key] = _sprite.texture.get_image()
+	return _image_cache[key] as Image
 
 
 func _process(delta: float) -> void:

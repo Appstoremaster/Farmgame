@@ -111,12 +111,12 @@
 | Rampe | HEX-Werte | Verwendung |
 | --- | --- | --- |
 | `red` | `#8f3535` `#d6504a` `#ef8070` | Hutband, Läden, Beeren, Blüten, Hühnerkamm |
-| `yellow` | `#b07f2e` `#f2c14e` `#ffe08a` | Strohhut, Knöpfe, Blüten, Aktionstaste |
+| `yellow` | `#b07f2e` `#f2c14e` `#ffe08a` | Strohhut, Knöpfe, Blüten, Auswahl-Ecken |
 | `pink` | `#b85a86` `#e98bb0` `#f7bcd4` | Blüten, Wangen |
 | `purple` | `#5a4690` `#8a6cc9` | reserviert (Beeren, Deko) |
-| `blue` | `#2f4f96` `#4f7fd0` `#86b0ea` | Kleidung der Figur, Glasreflexe |
+| `blue` | `#2f4f96` `#4f7fd0` `#86b0ea` | Kleidung (NPC-Stilvorlage), Glasreflexe |
 | `orange` | `#a8532a` `#e07b39` `#f5a860` | Herbstlaub, Schnabel, Beine, Kürbis |
-| `skin` | `#8a5a3c` `#c08a5e` `#e8b98a` | Haut (Figur) |
+| `skin` | `#8a5a3c` `#c08a5e` `#e8b98a` | Haut (NPC-Stilvorlage) |
 | `hair` | `#3a2a2c` `#5e4338` `#8c6a4a` | Haare |
 
 ## 4. Verwendung in den Referenz-Assets
@@ -124,7 +124,7 @@
 - **Gras/Erde/Weg/Acker/Wasser:** je Grundtextur + Kantenlinie (dunkelste Stufe)+ ein bis zwei Lichtstufen.
 - **Baum:** `leaf_deep` (Kontur/Kern), `leaf_dark`, `leaf_base`, `leaf_mid`, `leaf_light`, `leaf_hi` + Stamm `wood`-Rampe.
 - **Haus:** Dach `roof`-Rampe, Wand `plaster`-Rampe, Sockel/Schornstein `stone`, Tür/Balken `wood`, Läden `red`, Glas `blue`/`water_light`/`white_warm`, Blüten `red`/`pink`/`yellow`.
-- **Figur:** Strohhut `yellow`, Band `red`, Haare `hair`, Haut `skin`, Kleidung `blue`, Schürze `white_warm`, Stiefel `wood`, Augen `ink`, Kontur `ink_soft`.
+- **Figur (NPC-Stilvorlage, nicht steuerbar):** Strohhut `yellow`, Band `red`, Haare `hair`, Haut `skin`, Kleidung `blue`, Schürze `white_warm`, Stiefel `wood`, Augen `ink`, Kontur `ink_soft`.
 - **Huhn:** `white_warm` + `plaster_base` (Schatten), Kamm/Lappen `red`, Schnabel/Beine `orange`, Kontur `ink_soft`.
 
 ## 5. Reservierte Farben

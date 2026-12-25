@@ -73,31 +73,22 @@
       "kind": "fx"
     },
     {
+      "path": "assets/fx/select_corner.png",
+      "width": 32,
+      "height": 8,
+      "kind": "fx",
+      "columns": 4,
+      "rows": 1,
+      "note": "Auswahl-Ecken 8x8: oben-links, oben-rechts, unten-links, unten-rechts"
+    },
+    {
       "path": "assets/characters/player.png",
       "width": 48,
       "height": 96,
       "kind": "spritesheet",
       "columns": 3,
       "rows": 4,
-      "note": "Reihen: unten, oben, links, rechts; Spalten: idle, Schritt A, Schritt B"
-    },
-    {
-      "path": "assets/ui/joystick_base.png",
-      "width": 48,
-      "height": 48,
-      "kind": "ui"
-    },
-    {
-      "path": "assets/ui/joystick_knob.png",
-      "width": 24,
-      "height": 24,
-      "kind": "ui"
-    },
-    {
-      "path": "assets/ui/button_interact.png",
-      "width": 40,
-      "height": 40,
-      "kind": "ui"
+      "note": "NPC-Stilvorlage (nicht vom Spieler gesteuert): Reihen unten, oben, links, rechts; Spalten idle, Schritt A, Schritt B"
     }
   ]
 }

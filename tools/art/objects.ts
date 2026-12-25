@@ -563,6 +563,35 @@ export function drawShadowSprite(): Canvas {
   return c;
 }
 
+// ---------------- Auswahl-Ecken (32x8: 4 Frames a 8x8: oben-links, oben-rechts, unten-links, unten-rechts) ----------------
+
+export function drawSelectCorners(): Canvas {
+  const c = new Canvas(32, 8);
+  const tl = new Canvas(8, 8);
+  tl.stamp(
+    [
+      "KKKKKKKK",
+      "KWWWWWWW",
+      "KWYYYYYY",
+      "KWYKKKKK",
+      "KWYK....",
+      "KWYK....",
+      "KYYK....",
+      "KKKK....",
+    ],
+    { K: "ink_soft", W: "white_warm", Y: "yellow_base" },
+  );
+  const tr = tl.flippedX();
+  const bl = new Canvas(8, 8);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bl.set(x, y, tl.getKey(x, 7 - y));
+  const br = bl.flippedX();
+  c.blit(tl, 0, 0, 8, 8, 0, 0);
+  c.blit(tr, 0, 0, 8, 8, 8, 0);
+  c.blit(bl, 0, 0, 8, 8, 16, 0);
+  c.blit(br, 0, 0, 8, 8, 24, 0);
+  return c;
+}
+
 // ---------------- UI ----------------
 
 export function drawJoystickBase(): Canvas {

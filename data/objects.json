@@ -1,30 +1,33 @@
 {
   "version": 1,
-  "note": "Datengetriebene Objektdefinitionen. Koordinaten der Kollision sind Pixel relativ zum Knotenursprung (Fussmitte).",
+  "note": "Datengetriebene Objektdefinitionen. Koordinaten der Kollision sind Pixel relativ zum Knotenursprung (Fussmitte). 'label' und 'interact' erscheinen beim Antippen, 'selectable' steuert, ob ein Tipp das Objekt auswählen kann.",
   "objects": {
     "farmhouse": {
       "texture": "res://assets/objects/farmhouse.png",
       "size": [80, 80],
       "solid": true,
       "collision": { "x": -33, "y": -32, "w": 66, "h": 34 },
+      "label": "Bauernhaus",
       "interact": "Dein Zuhause. Die Tür ist noch verschlossen.",
-      "interact_radius": 22
+      "selectable": true
     },
     "tree": {
       "texture": "res://assets/objects/tree.png",
       "size": [32, 48],
       "solid": true,
       "collision": { "x": -6, "y": -8, "w": 12, "h": 12 },
-      "interact": "",
-      "interact_radius": 0
+      "label": "Laubbaum",
+      "interact": "Ein kräftiger Baum.",
+      "selectable": true
     },
     "bush": {
       "texture": "res://assets/objects/bush.png",
       "size": [16, 16],
       "solid": true,
       "collision": { "x": -6, "y": -8, "w": 12, "h": 8 },
+      "label": "Beerenbusch",
       "interact": "Ein Busch voller Beeren.",
-      "interact_radius": 14
+      "selectable": true
     },
     "fence_h": {
       "texture": "res://assets/objects/fence.png",
@@ -32,8 +35,9 @@
       "frame": 0,
       "solid": true,
       "collision": { "x": -8, "y": -12, "w": 16, "h": 11 },
+      "label": "Zaun",
       "interact": "",
-      "interact_radius": 0
+      "selectable": false
     },
     "fence_v": {
       "texture": "res://assets/objects/fence.png",
@@ -41,8 +45,9 @@
       "frame": 1,
       "solid": true,
       "collision": { "x": -8, "y": -12, "w": 16, "h": 11 },
+      "label": "Zaun",
       "interact": "",
-      "interact_radius": 0
+      "selectable": false
     },
     "fence_post": {
       "texture": "res://assets/objects/fence.png",
@@ -50,8 +55,9 @@
       "frame": 2,
       "solid": true,
       "collision": { "x": -8, "y": -12, "w": 16, "h": 11 },
+      "label": "Zaunpfosten",
       "interact": "",
-      "interact_radius": 0
+      "selectable": false
     },
     "fence_gate": {
       "texture": "res://assets/objects/fence.png",
@@ -59,32 +65,36 @@
       "frame": 3,
       "solid": true,
       "collision": { "x": -8, "y": -12, "w": 16, "h": 11 },
+      "label": "Weidegatter",
       "interact": "Das Gatter ist geschlossen.",
-      "interact_radius": 16
+      "selectable": true
     },
     "rock": {
       "texture": "res://assets/objects/rock.png",
       "size": [16, 16],
       "solid": true,
       "collision": { "x": -6, "y": -8, "w": 12, "h": 10 },
+      "label": "Felsbrocken",
       "interact": "Ein glatter Felsbrocken.",
-      "interact_radius": 14
+      "selectable": true
     },
     "stump": {
       "texture": "res://assets/objects/stump.png",
       "size": [16, 16],
       "solid": true,
       "collision": { "x": -5, "y": -6, "w": 10, "h": 8 },
+      "label": "Baumstumpf",
       "interact": "Ein alter Baumstumpf.",
-      "interact_radius": 14
+      "selectable": true
     },
     "sign": {
       "texture": "res://assets/objects/sign.png",
       "size": [16, 24],
       "solid": true,
       "collision": { "x": -3, "y": -6, "w": 6, "h": 6 },
+      "label": "Hinweisschild",
       "interact": "Willkommen auf deiner Farm!",
-      "interact_radius": 18
+      "selectable": true
     },
     "chicken": {
       "texture": "res://assets/objects/chicken.png",
@@ -92,8 +102,9 @@
       "frames": 3,
       "fps": 2.5,
       "solid": false,
+      "label": "Huhn",
       "interact": "Gack! Gack!",
-      "interact_radius": 14
+      "selectable": true
     }
   }
 }

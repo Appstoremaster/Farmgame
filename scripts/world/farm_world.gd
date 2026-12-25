@@ -1,7 +1,8 @@
 class_name FarmWorld
 extends Node2D
 ## Baut die Farm aus data/maps/farm.json auf:
-## Boden-Autotile, Overlay (Innen-Ecken, Deko), Objekte (Y-Sortierung) und Spieler-Spawn.
+## Boden-Autotile, Overlay (Innen-Ecken, Deko), Objekte (Y-Sortierung) und Auswahl-Ebene.
+## Es gibt keine Spielfigur: Die Farm wird direkt über die Kamera verwaltet.
 ## Neue Gebiete folgen demselben Muster: eigene Kartendatei, gleiches Tileset-System.
 
 const MAP_PATH: String = "res://data/maps/farm.json"
@@ -19,8 +20,8 @@ var object_defs: Dictionary = {}
 var ground_layer: TileMapLayer
 var overlay_layer: TileMapLayer
 var objects_root: Node2D
-var player: Player
-var interactables: Array[Prop] = []
+var selection: SelectionMarker
+var props: Array[Prop] = []
 
 
 func _ready() -> void:
@@ -28,7 +29,7 @@ func _ready() -> void:
 	_build_layers()
 	_fill_ground()
 	_spawn_objects()
-	_spawn_player()
+	_build_selection()
 
 
 func _load_data() -> void:
@@ -81,6 +82,12 @@ func _build_layers() -> void:
 	add_child(objects_root)
 
 
+func _build_selection() -> void:
+	selection = SelectionMarker.new()
+	selection.name = "Selection"
+	add_child(selection)
+
+
 func _fill_ground() -> void:
 	if ground.is_empty() or ground_layer == null:
 		return
@@ -131,31 +138,38 @@ func _spawn_objects() -> void:
 		if bool(od.get("flip", false)):
 			prop.set_flipped(true)
 		objects_root.add_child(prop)
-		if prop.interact_text != "":
-			interactables.append(prop)
+		props.append(prop)
 
 
-func _spawn_player() -> void:
-	player = Player.new()
-	player.name = "Player"
-	var sp: Dictionary = map_data.get("spawn", {"x": 100.0, "y": 100.0})
-	player.position = Vector2(float(sp.get("x", 100.0)), float(sp.get("y", 100.0)))
-	objects_root.add_child(player)
-
-
-## Text des nächsten interagierbaren Objekts in Reichweite ("" = keins).
-func find_interactable(pos: Vector2) -> String:
-	var best_text: String = ""
-	var best_dist: float = INF
-	for prop: Prop in interactables:
-		if not is_instance_valid(prop):
+## Objekt an einer Weltposition finden (für Tippen/Klicken).
+## Es zählt nur ein Treffer auf einem sichtbaren Pixel; bei Überlappung gewinnt das vordere Objekt (größeres y).
+func pick_prop(world_pos: Vector2) -> Prop:
+	var best: Prop = null
+	for prop: Prop in props:
+		if not is_instance_valid(prop) or not prop.contains_point(world_pos):
 			continue
-		var d: float = pos.distance_to(prop.global_position)
-		if d <= prop.interact_radius and d < best_dist:
-			best_dist = d
-			best_text = prop.interact_text
-	return best_text
+		if best == null:
+			best = prop
+		elif prop.global_position.y > best.global_position.y + 0.001:
+			best = prop
+		elif absf(prop.global_position.y - best.global_position.y) <= 0.001 and prop.interact_text != "" and best.interact_text == "":
+			best = prop
+	return best
 
 
-func get_camera_limits() -> Rect2i:
-	return Rect2i(0, 0, width * TILE, height * TILE)
+func select_prop(prop: Prop) -> void:
+	if selection != null:
+		selection.show_for(prop)
+
+
+func clear_selection() -> void:
+	if selection != null:
+		selection.clear()
+
+
+func get_world_rect() -> Rect2:
+	return Rect2(0.0, 0.0, width * TILE, height * TILE)
+
+
+func world_size_px() -> Vector2:
+	return Vector2(width * TILE, height * TILE)

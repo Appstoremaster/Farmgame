@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v4l0y43m2mbo"
-path="res://.godot/imported/joystick_base.png-bcbbc24239a1048f6626e70c94be3a6d.ctex"
+uid="uid://b0s50r74jk6lj"
+path="res://.godot/imported/select_corner.png-036489265ad21d5223c2400b1907bc14.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/joystick_base.png"
-dest_files=["res://.godot/imported/joystick_base.png-bcbbc24239a1048f6626e70c94be3a6d.ctex"]
+source_file="res://assets/fx/select_corner.png"
+dest_files=["res://.godot/imported/select_corner.png-036489265ad21d5223c2400b1907bc14.ctex"]
 
 [params]
 

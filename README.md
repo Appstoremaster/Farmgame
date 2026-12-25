@@ -1,7 +1,7 @@
 # Farmgame – visuelles und technisches Fundament
 
 Ein gemütliches Pixel-Art-Farmspiel (Godot 4.8, GDScript) für **Android und Browser** aus derselben Codebasis.
-Dieses Repository enthält **Etappe 1**: Recherche, verbindliche Bildsprache, Master-Palette, Tileset-System, Referenz-Assets, eine große Farm (80 × 60 Kacheln) und eine interaktive Browser-Demo.
+Dieses Repository enthält **Etappe 1 + 1b**: Recherche, verbindliche Bildsprache, Master-Palette, Tileset-System, Referenz-Assets, eine große Farm (80 × 60 Kacheln) und eine interaktive Browser-Demo mit **freier Kamera** (Hay-Day-Prinzip, **keine steuerbare Spielfigur**).
 
 ![Farm-Szene](docs/reference/farm-scene.png)
 
@@ -23,7 +23,19 @@ bun run tools/map/generate_farm_map.ts
 bun run tools/qa/check_all.ts
 ```
 
-Steuerung in der Demo: **WASD / Pfeiltasten** laufen · **E / Leertaste / Enter** interagieren · **Klick/Tipp** läuft zum Zielpunkt · **F2** oder Knopf „Speichern“ speichert · Knopf **„Touch“** blendet den virtuellen Joystick ein (auch am Desktop testbar).
+Steuerung in der Demo:
+
+| Eingabe | Wirkung |
+| --- | --- |
+| Ziehen (1 Finger) / linke Maustaste ziehen | Karte bewegen (mit sanfter Trägheit) |
+| 2 Finger Pinch / Mausrad / Knöpfe „−“ „+“ | Zoomen zwischen drei pixelgenauen Stufen (0.5× · 1.0× · 2.0×) |
+| Tippen / Klicken | Objekt auswählen (Auswahl-Ecken + Info) |
+| WASD / Pfeiltasten | Karte bewegen |
+| + / − | Zoomen |
+| R / Pos1 | Ansicht zurücksetzen |
+| F2 oder Knopf „Speichern“ | Spielstand speichern (Kamerastand) |
+
+Es gibt **keine Spielfigur** und kein virtuelles Steuerkreuz. Die vollständige Regel steht in [Kamera, Spielprinzip und Steuerung](docs/camera-and-controls.md).
 
 ## Godot-Befehle (Beispiel: Godot 4.8)
 
@@ -37,6 +49,7 @@ GODOT=/c/Users/peter/godot-tools/editor/Godot_v4.8-stable_win64_console.exe
 
 ## Dokumentation (verbindlich)
 
+- [Kamera, Spielprinzip und Steuerung](docs/camera-and-controls.md) **(neu, verbindliche Ergänzung)**
 - [Visual Style Bible](docs/visual-style-bible.md)
 - [Perspektive und Kamera](docs/perspective-and-camera.md)
 - [Pixel-Art-Regeln](docs/pixel-art-rules.md)
@@ -51,9 +64,11 @@ GODOT=/c/Users/peter/godot-tools/editor/Godot_v4.8-stable_win64_console.exe
 ## Referenzgrafiken
 
 - [Asset-Übersicht](docs/reference/asset-overview.png)
-- [Farm-Szene (Browser-Build)](docs/reference/farm-scene.png)
+- [Farm-Startansicht (Browser-Build)](docs/reference/farm-scene.png)
+- [Farm-Überblick bei 0.5×](docs/reference/farm-overview.png)
+- [Farm-Detail bei 2.0×](docs/reference/farm-detail.png)
 
 ## Status
 
-Etappe 1 ist umgesetzt und geprüft. **Vor Etappe 2 (Farmmechanik) wird die Freigabe des Nutzers abgewartet.**
-Die Farm enthält nur Umgebung, Kollision, Kamera, Tiefensortierung, Interaktion mit Text und ein vorbereitetes Speichersystem – noch keine Landwirtschafts-, Tier-, Inventar- oder Wirtschaftssysteme.
+Etappe 1 und Etappe 1b sind umgesetzt und geprüft. **Vor Etappe 2 (Farmmechanik) wird die Freigabe des Nutzers abgewartet.**
+Die Farm enthält nur Umgebung, Kollision, freie Kamera mit Zoom, Tiefensortierung, Objektauswahl mit Info und ein vorbereitetes Speichersystem – noch keine Landwirtschafts-, Tier-, Inventar- oder Wirtschaftssysteme.

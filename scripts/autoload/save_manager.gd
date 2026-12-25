@@ -3,7 +3,7 @@ extends Node
 ## Schreibt atomar (Temp-Datei + Umbenennen) als JSON unter user://.
 ## Auf Web liegt user:// in IndexedDB, auf Android im App-Datenordner.
 
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
 const SAVE_PATH: String = "user://farm_save.json"
 const TEMP_PATH: String = "user://farm_save.tmp"
 
@@ -53,10 +53,18 @@ func delete_save() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
 
 
-## Migration alter Spielstände. Version 1 ist das Startschema.
+## Migration alter Spielstände.
+## v0 -> v1: erstes Schema.
+## v1 -> v2: Die steuerbare Spielfigur entfällt. Alte Spielstände verlieren nur ihre Figurdaten;
+## die Kamera startet mit der Standardansicht, sofern kein Kamerastand gespeichert ist.
 func _migrate(data: Dictionary) -> Dictionary:
 	var version: int = int(data.get("save_version", 0))
 	if version < 1:
 		data["version_migrated_from_0"] = true
-		data["save_version"] = 1
+		version = 1
+	if version < 2:
+		data.erase("player")
+		data["version_migrated_from"] = version
+		version = 2
+	data["save_version"] = version
 	return data

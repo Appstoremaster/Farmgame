@@ -58,12 +58,12 @@
 | --- | --- |
 | Hohe 3/4-Top-down-Sicht, Norden oben | Übernommen: 3/4-Top-down, orthografisch, Norden oben, keine Isometrie |
 | Kachelbasierte Welt mit großen Kachel-Flächen | 16-px-Kacheln, 80×60-Karte (größer als Littlewoods 50×50, weil wir nur eine Farm bauen) |
-| Freie Bewegung wurde nachträglich als besserer Weg genannt | Freie Pixelbewegung (64 px/s), keine Rasterbindung |
+| Freie Bewegung wurde nachträglich als besserer Weg genannt | **Ergänzung 1b:** Keine steuerbare Spielfigur; der Spieler bewegt die Kamera frei per Touch/Maus (Hay-Day-Prinzip). Die Farm wird direkt über die Kamera verwaltet |
 | Dächer/Wände als getrennte Sätze | Eigene Hausgrafik mit klarer Trennung Dach/Fassade; modularer Aufbau für spätere Gebäude vorgesehen |
 | Tiefensortierung verdeckt Objekte | Y-Sortierung mit Fußursprung (ohne Fade, ohne zweite Kartenebene) |
 | Höhenstufen | **Nicht in Etappe 1** – flache Farm; Höhen als spätere Etappe vorgemerkt |
 | Gebiets-/Jahreszeiten-Paletten | Eigene Master-Palette; Gebietsvarianten später als Rampenvarianten |
-| Scenic Mode (Übersicht) | Nicht in Etappe 1; Karten- und Kameralogik erlauben es später |
+| Scenic Mode (Übersicht) | Als Überblick-Zoomstufe 0.5× umgesetzt (60 × 34 Kacheln); Karten- und Kameralogik erlauben einen späteren Scenic Mode |
 | Nicht-Pixel-Schrift wurde kritisiert | Offener Punkt für die Freigabe: eigene Pixel-Schrift für HUD |
 
 ## 4. Nicht behauptet
