@@ -30,17 +30,109 @@ for (let y = 0; y < H; y++) {
   }
 }
 
-// 2) Ackerflaechen (Beete)
-rect(26, 8, 37, 12, "t");
-rect(26, 14, 37, 17, "t");
+// 2+3) Bodenformen (Etappe 1c): organische, abgerundete Flaechen statt harter Rechtecke.
+// Nur die Form der Bodenflaechen aendert sich; das Autotile-System (Masken, Innen-/Aussenecken) bleibt unveraendert.
+// Weiche, gleichmaessige Wellenlinie (Kachel-Einheiten): macht Kanten organisch, ohne einzelne Kacheln herauszubrechen.
+const wobble = (x: number, y: number, seed: number, amp: number): number =>
+  (Math.sin(x * 0.9 + seed * 0.73) + Math.cos(y * 1.1 + seed * 1.37) + 0.6 * Math.sin((x + y) * 0.55 + seed)) * (amp / 2.2);
 
-// 3) Hof und Wege
-rect(9, 10, 21, 18, "d"); // Hofflaeche um das Haus
-rect(38, 19, 41, 59, "d"); // Zufahrtsweg nach Sueden
-rect(14, 15, 15, 20, "p"); // Weg vom Haus zur Hauptachse
-rect(14, 19, 54, 20, "p"); // Hauptweg nach Osten
-rect(53, 19, 54, 29, "p"); // Abzweig am Teich
-rect(53, 28, 62, 29, "p"); // Aussichtsplatz am Teich
+/** Abgerundetes Rechteck mit weich welliger Kante; bleibt immer innerhalb von x0..x1 / y0..y1. */
+const roundRect = (x0: number, y0: number, x1: number, y1: number, r: number, seed: number, amp: number) => {
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const hx = (x1 - x0 + 1) / 2;
+  const hy = (y1 - y0 + 1) / 2;
+  const rr = Math.min(r, hx, hy);
+  return (x: number, y: number): boolean => {
+    if (x < x0 || x > x1 || y < y0 || y > y1) return false;
+    const dx = Math.max(Math.abs(x - cx) - (hx - rr), 0);
+    const dy = Math.max(Math.abs(y - cy) - (hy - rr), 0);
+    // Gerade Kanten bleiben zusammenhaengend; Ecken werden rund und die Welle knabbert nur einzelne Kantenkacheln ab.
+    return Math.hypot(dx, dy) - rr <= -0.35 + wobble(x, y, seed, amp) * 0.5;
+  };
+};
+
+/** Weg als Korridor entlang einer Punktkette; r = halbe Breite in Kacheln, wechselt weich zwischen den Punkten. */
+type PathPoint = { x: number; y: number; r: number };
+const pathCorridor = (pts: PathPoint[], seed: number, amp: number) => {
+  return (x: number, y: number): boolean => {
+    let best = Infinity;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const vx = b.x - a.x;
+      const vy = b.y - a.y;
+      const len2 = vx * vx + vy * vy;
+      const t = len2 > 0 ? Math.max(0, Math.min(1, ((x - a.x) * vx + (y - a.y) * vy) / len2)) : 0;
+      const dist = Math.hypot(x - (a.x + vx * t), y - (a.y + vy * t));
+      best = Math.min(best, dist - (a.r + (b.r - a.r) * t));
+    }
+    return best + wobble(x, y, seed, amp) <= 0;
+  };
+};
+
+// Hof um das Haus: warme, abgerundete Hofflaeche (Weg-Boden) statt braunem Quadrat.
+const yard = roundRect(9, 9, 21, 19, 3.2, 211, 0.1);
+for (let y = 6; y <= 22; y++) for (let x = 6; x <= 24; x++) if (yard(x, y)) setG(x, y, "p");
+
+// Freistehende Gartenflaeche (Erde) auf der Wiese suedoestlich vom Hof, spaeter als Beet nutzbar.
+// Eigenstaendig mit Grasrand rundum (kein harter Materialwechsel mitten im Hof).
+const garden = roundRect(10, 23, 17, 28, 2.0, 212, 0.14);
+for (let y = 20; y <= 31; y++) for (let x = 7; x <= 20; x++) if (getG(x, y) === "g" && garden(x, y)) setG(x, y, "d");
+
+// Hauptweg: vom Hof geschwungen nach Osten bis zum Aussichtsplatz am Teich (Breite wechselt leicht).
+const mainPath = pathCorridor(
+  [
+    { x: 16, y: 19, r: 1.7 },
+    { x: 19.5, y: 20, r: 1.35 },
+    { x: 25, y: 20, r: 1.3 },
+    { x: 31, y: 20, r: 1.3 },
+    { x: 37, y: 20, r: 1.3 },
+    { x: 43, y: 19.6, r: 1.3 },
+    { x: 48, y: 20.2, r: 1.2 },
+    { x: 51.5, y: 21.5, r: 1.2 },
+    { x: 54.5, y: 24, r: 1.25 },
+    { x: 56.5, y: 26.5, r: 1.4 },
+    { x: 59, y: 28, r: 2.1 },
+    { x: 62.5, y: 28.4, r: 2.0 },
+  ],
+  221,
+  0.3,
+);
+for (let y = 16; y <= 32; y++) {
+  for (let x = 12; x <= 67; x++) {
+    const g = getG(x, y);
+    if (g !== "w" && g !== "t" && g !== "d" && mainPath(x, y)) setG(x, y, "p");
+  }
+}
+
+// Ackerflaechen: zwei organische Beete mit abgerundeten Ecken (weiterhin zwei getrennte Flaechen).
+const fieldA = roundRect(24, 8, 39, 12, 2.4, 201, 0.14);
+const fieldB = roundRect(24, 14, 39, 18, 2.4, 202, 0.14);
+for (let y = 5; y <= 21; y++) {
+  for (let x = 21; x <= 42; x++) {
+    if (fieldA(x, y) || fieldB(x, y)) setG(x, y, "t");
+  }
+}
+
+// Zufahrt nach Sueden: leichte Kantenwellen, im Walddurchbruch (ab Reihe 54) exakt 4 Kacheln breit (x 38..41),
+// damit die Schneise im Wald sauber frei bleibt.
+for (let y = 20; y <= 59; y++) {
+  let cx = 39.5;
+  let bwLeft = 2.0;
+  let bwRight = 2.0;
+  if (y < 54) {
+    cx = 39.5 + Math.sin(y * 0.37) * 0.45;
+    if (hash2d(0, y, 232) > 0.74) bwLeft += 0.5;
+    if (hash2d(1, y, 233) > 0.74) bwRight += 0.5;
+  }
+  for (let x = 36; x <= 44; x++) {
+    const g = getG(x, y);
+    if (g === "w" || g === "t" || g === "d") continue;
+    const d = x - cx;
+    if (d >= -bwLeft && d <= bwRight) setG(x, y, "p");
+  }
+}
 
 // 4) Objekte
 type Obj = { type: string; x: number; y: number; flip?: boolean };
@@ -61,7 +153,7 @@ const place = (type: string, x: number, y: number, allow: Cell[] = ["g"], flip?:
 };
 
 // Bauernhaus: 5x5 Kacheln, Ursprung (Fussmitte) auf Kachel (14,13)
-place("farmhouse", 14, 13, ["d"]);
+place("farmhouse", 14, 13, ["d", "p"]);
 for (let y = 9; y <= 13; y++) for (let x = 12; x <= 16; x++) occupied.add(key(x, y));
 
 // Schild am Dorfweg

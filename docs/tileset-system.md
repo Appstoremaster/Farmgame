@@ -1,6 +1,6 @@
 # Textur- und Tileset-System
 
-**Status:** verbindlich · Version 1.0
+**Status:** verbindlich · Version 1.1 (organische Bodenformen, dezente Grasvarianten)
 **Dateien:** `assets/terrain/terrain_atlas.png` (256 × 128 px, 16 × 8 Kacheln à 16 px), `resources/tilesets/farm_tileset.tres`, `scripts/core/autotiler.gd`, `data/maps/farm.json`
 
 ## 1. Aufbau des Terrain-Atlasses
@@ -50,7 +50,9 @@ Für jede Kachel eines Overlay-Terrains wird eine 4-Bit-Maske berechnet:
 - Alle Wasser-Kacheln des Blocks haben in Godot eine volle Kachel-Kollision (spätere Figuren/NPCs können nicht hinein; die Kamera darf überall hin).
 
 ### Grasvarianten
-Grasvarianten werden deterministisch aus der Kachelposition gewählt (`Autotiler.grass_variant(x, y)`): 72 % schlicht (zwei Varianten), 20 % mit Halmbüschel, 4 % Klee, 4 % Kiesel. Blüten kommen **nicht** zufällig ins Gras, sondern über die Deko-Liste der Karte – so bleiben Blumenbeete kontrolliert.
+Grasvarianten werden deterministisch aus der Kachelposition gewählt (`Autotiler.grass_variant(x, y)`): nur die **vier dezenten** Varianten 0–3 (40 % `plain_a`, 32 % `plain_b`, je 14 % `tuft_a`/`tuft_b`). Die auffälligeren Atlas-Kacheln 4–7 (Blüten, Klee, Kiesel) kommen **nicht** zufällig ins Gras, sondern nur über die Deko-Liste der Karte – so bleiben Blumenbeete kontrolliert und die Wiese ruhig.
+
+> **Offen (Etappe 1c):** Varianten-Kacheln je Maske für Erde, Weg und Ackerboden (3–4 dezente Varianten pro Bodenkachel) fehlen noch; der Atlas hat dort bisher genau eine Kachel pro Maske.
 
 ## 3. Ebenen in der Karte
 
@@ -80,6 +82,9 @@ Grasvarianten werden deterministisch aus der Kachelposition gewählt (`Autotiler
 **Objekte** werden über `data/objects.json` definiert (Textur, Größe, Kollision, Interaktion, Animation).
 
 Die Karte wird nicht von Hand in einer JSON-Datei gepflegt, sondern mit `tools/map/generate_farm_map.ts` erzeugt (feste, nachvollziehbare Layout-Regeln + Validierung). Spätere Gebiete bekommen eigene Generator- oder Editor-Dateien im selben Format.
+
+### Bodenformen (Etappe 1c, Punkt 1)
+Die Bodenflächen sind **organische, gerundete Formen** statt harter Rechtecke: Hof, beide Ackerflächen und die freistehende Gartenfläche (Erde) sind abgerundete Rechtecke mit leicht welliger Kante (`roundRect`), der Hauptweg und der Abzweig zum Teich laufen als geschwungener Korridor mit wechselnder Breite (`pathCorridor`), die Zufahrt Süd hat wellige Kanten und ist im Walddurchbruch (ab Reihe 54) exakt 4 Kacheln breit. Ränder, Außen- und Innen-Ecken kommen unverändert aus `Autotiler`; an den neuen Formen greifen dadurch Innen-Ecken (z. B. Hofausgang, Weggabelung) und gerundete Außenecken sichtbar.
 
 ## 5. Neues Material hinzufügen (Checkliste)
 

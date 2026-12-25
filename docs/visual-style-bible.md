@@ -82,7 +82,7 @@ Diese Referenzen sind erstellt, aufeinander abgestimmt und durch die automatisch
 
 ## 4. Textursystem (Kurzregeln)
 
-- Jede Fläche hat **eine Grundtextur** mit kontrollierten Varianten: Gras (8 Varianten), Erde, Weg, Ackerboden, Wasser.
+- Jede Fläche hat **eine Grundtextur** mit kontrollierten Varianten: Gras (4 dezente Varianten im Zufall, 4 weitere Kacheln für gesetzte Deko), Erde, Weg, Ackerboden, Wasser.
 - Texturen sind **deterministisch und handgeführt** (feste Muster in `tools/art/terrain.ts`), niemals zufälliges Rauschen.
 - **Gleiche Pixelgröße, gleiche Detaildichte, gleiche Zeichenweise** in jedem Gebiet. Gebiete dürfen später Farbvarianten der Rampen nutzen (z. B. Herbstwiese), aber keine andere Auflösung oder Strichstärke.
 - Übergänge zwischen Materialien laufen über **Autotiling** mit 16 Masken pro Fläche, **Innen-Ecken** als Overlay und **Außen-Ecken** in der Maske. Details: [tileset-system.md](tileset-system.md).

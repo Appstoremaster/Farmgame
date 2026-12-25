@@ -32,19 +32,34 @@
 
 **Freigabe durch den Nutzer:** Ansehen der Referenz-Assets (`asset-overview.png`), der Browser-Demo und der Screenshots (`farm-scene.png`, `farm-overview.png`, `farm-detail.png`). Erst danach Etappe 2.
 
+## Etappe 1c – Visuals der Farm-Karte (in Arbeit)
+
+Nur Optik, keine neuen Features, keine Änderungen an der Spiellogik. Vorgehen: zuerst Asset-Bestand prüfen und melden, was fehlt; fehlende Grafiken werden **nicht** per Code gezeichnet.
+
+| Punkt | Inhalt | Stand |
+| --- | --- | --- |
+| 1. Terrain | Autotiling mit Kanten/Innen-/Außenecken, keine harten Rechtecke, 3–4 dezente Varianten pro Bodenkachel | **umgesetzt mit vorhandenen Grafiken:** organische Bodenformen im Kartengenerator, Gras nur noch in 4 dezenten Varianten. Offen: Varianten-Kacheln für Erde/Weg/Acker (fehlende Grafiken) |
+| 2. Zäune | Automatische Verbindung (Ende, Gerade, Ecke, Kreuzung) | offen – Autotile-Set für Zäune fehlt |
+| 3. Wald | 3 Baumvarianten, versetzt, Weg als Schneise | offen – 2 Baumvarianten fehlen |
+| 4. Deko | Gruppen mit freien Flächen, nicht auf Wegen/Feldern/Türen | offen (Grafiken vorhanden, Platzierung folgt) |
+| 5. Tiefe | Y-Sorting, einheitliche weiche Schatten | offen – Schatten nur 16 × 8 vorhanden, Schatten im Haus eingebrannt |
+| 6. Pixel | Eine Kachelgröße, eine Skalierung, Nearest, Palette max. 32 Farben | teils offen – 16 px/Nearest vorhanden; Palette hat 80 Farben, Entscheidung nötig |
+| 7. UI | Holz-/Pergament-Stil, Hinweis nach Sekunden ausblenden | offen – UI-Grafiken fehlen; Hinweis blendet nach 16 s aus |
+
 ## Platzreserven auf der Farm (80 × 60 Kacheln)
 
 | Zone | Kacheln | Fläche | Zweck |
 | --- | --- | --- | --- |
-| Haus und Hof | 9–21 × 10–18 | 13 × 9 | Farmhaus, Hof, späterer Garten |
-| Acker 1 | 26–37 × 8–12 | 12 × 5 | Anbaufläche, später weitere Beete |
-| Acker 2 | 26–37 × 14–17 | 12 × 4 | Erweiterung Anbau |
+| Haus und Hof | 9–21 × 9–19 (gerundet) | 13 × 11 | Farmhaus, warme Hoffläche (Weg-Boden), späterer Garten |
+| Acker 1 | 24–39 × 8–12 (gerundet) | 16 × 5 | Anbaufläche, später weitere Beete |
+| Acker 2 | 24–39 × 14–18 (gerundet) | 16 × 5 | Erweiterung Anbau |
+| Gartenfläche (Erde) | 10–17 × 23–28 (gerundet, freistehend) | 8 × 6 | Erdbeet, später Garten |
 | Teich | 56–72 × 16–26 | 17 × 11 | Wasser, Angeln (später), Uferbepflanzung |
 | Weide 1 (Hühner) | 50–67 × 36–46 | 18 × 11 | Tierhaltung, Stallplatz an der Nordseite |
 | Weide 2 (leer) | 18–33 × 38–46 | 16 × 9 | zweite Tierart / Stall |
 | Offene Wiese West | 3–17 × 20–56 | 15 × 37 | freie Gestaltung, Bäume, Deko, Erweiterung |
 | Offene Wiese Ost | 42–76 × 5–15 und 42–55 × 21–35 | groß | weitere Felder, Gebäude, Wege |
-| Zufahrt Süd | 38–41 × 21–59 | 4 × 39 | Verbindung zum späteren Dorf (nicht Teil von Etappe 1) |
+| Zufahrt Süd | 38–41 × 20–59 (Kanten leicht wellig, im Wald exakt 4 breit) | 4–5 × 40 | Verbindung zum späteren Dorf (nicht Teil von Etappe 1) |
 
 Die Karte ist bewusst großzügig: Alle geplanten Farminhalte haben Platz, ohne dass die Karte später vergrößert werden muss. Der Waldrand schließt die Karte sichtbar ab. Sie ist mit 1280 × 960 px deutlich größer als der Überblick bei 0.5× (960 × 540 px), sodass Ziehen und Zoomen sinnvoll bleiben.
 

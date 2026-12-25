@@ -71,4 +71,5 @@ GODOT=/c/Users/peter/godot-tools/editor/Godot_v4.8-stable_win64_console.exe
 ## Status
 
 Etappe 1 und Etappe 1b sind umgesetzt und geprüft. **Vor Etappe 2 (Farmmechanik) wird die Freigabe des Nutzers abgewartet.**
+Aktuell läuft die visuelle Überarbeitung der Farm-Karte (Etappe 1c, nur Optik): **Punkt 1 (Terrain)** ist mit den vorhandenen Grafiken umgesetzt (organische Bodenformen, vier dezente Grasvarianten); die Punkte 2–7 warten auf fehlende Assets und die Freigabe durch den Nutzer (siehe [Entwicklungs-Roadmap](docs/development-roadmap.md)).
 Die Farm enthält nur Umgebung, Kollision, freie Kamera mit Zoom, Tiefensortierung, Objektauswahl mit Info und ein vorbereitetes Speichersystem – noch keine Landwirtschafts-, Tier-, Inventar- oder Wirtschaftssysteme.

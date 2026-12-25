@@ -94,20 +94,18 @@ static func tile_coords(terrain: String, mask: int) -> Vector2i:
 
 
 ## Grasvariante für eine Kachel (deterministisch aus x/y, ohne globalen Zufall).
+## Es werden nur die vier dezenten Varianten 0-3 verwendet (plain_a, plain_b, tuft_a, tuft_b).
+## Die auffälligeren Atlas-Kacheln 4-7 (Blüten, Klee, Kiesel) bleiben bewusst für gesetzte Deko reserviert.
 static func grass_variant(x: int, y: int) -> Vector2i:
 	var h: int = ((x * 73856093) ^ (y * 19349663)) & 0x7fffffff
 	var r: int = h % 100
-	if r < 36:
+	if r < 40:
 		return Vector2i(0, 0)
 	if r < 72:
 		return Vector2i(1, 0)
-	if r < 82:
+	if r < 86:
 		return Vector2i(2, 0)
-	if r < 92:
-		return Vector2i(3, 0)
-	if r < 96:
-		return Vector2i(6, 0)
-	return Vector2i(7, 0)
+	return Vector2i(3, 0)
 
 
 ## Innen-Ecken als Overlay-Kacheln (transparente Ecken, Reihe 5).
